@@ -1,0 +1,70 @@
+
+/* Short action-linked feedback. Gameplay targets retain their real positions. */
+.game-page .game-body .reaction-pad{position:relative;overflow:hidden;isolation:isolate;transition:none!important}
+.reaction-pad strong,.reaction-pad>span{position:relative;z-index:1}
+.reaction-pad:after{content:"";position:absolute;inset:15%;border:1px solid currentColor;border-radius:50%;opacity:0;pointer-events:none}
+.reaction-pad.phase-go:after{animation:signal-wave .48s ease-out both}
+.reaction-pad.phase-false .reaction-dial{animation:input-error .24s ease-out}
+.reaction-pad.phase-next .reaction-dial i{transition:transform .22s cubic-bezier(.2,.7,.25,1)}
+.sample-recorded b{animation:metric-arrive .22s ease-out both;color:#d4e4c2}
+.memory-progress{min-height:5px;max-width:330px;margin:0 auto 18px;display:flex;justify-content:center;gap:5px}
+.memory-progress i{width:18px;height:3px;background:#82968b3b;border-radius:2px;transition:background .12s,transform .16s}
+.memory-progress i.complete{background:#d8deaf;transform:scaleY(1.5)}
+.game-page .memory-panel button{transition:transform .1s ease-out,background .08s,box-shadow .12s}
+.game-page .memory-panel button.lit{transform:translateY(2px);box-shadow:inset 0 0 20px #f6efb466,0 2px 0 #3b3d34}
+.memory-success .memory-panel{animation:memory-confirm .6s ease-out}
+.extra-field{isolation:isolate;overflow:hidden}
+.game-page .aim-dot{transition:background .12s!important;animation:target-arrive .16s ease-out both;transform-origin:center}
+.aim-dot:before,.aim-dot:after{content:"";position:absolute;inset:8px;border:1px solid #d8c29955;border-radius:50%;pointer-events:none}
+.aim-dot:after{inset:-6px;border-color:#d8c29925}
+.answer-feedback{position:absolute;z-index:2;left:50%;top:17%;font:14px var(--mono);color:#c6e7c9;pointer-events:none;animation:answer-rise .6s ease-out both}
+.answer-miss .answer-feedback{color:#edaa96}
+.target-feedback{margin:20px 0 0 29px}
+.answer-feedback i{position:absolute;width:52px;height:52px;border:1px solid currentColor;border-radius:50%;left:-26px;top:-22px;animation:feedback-ring .5s ease-out both}
+.challenge-question{animation:question-arrive .18s ease-out both}
+.extra-choices button{box-shadow:inset 0 1px #e1e9d31a,0 3px #07161b66;transition:transform .1s,background .12s}
+.extra-choices button:active{transform:translateY(2px);box-shadow:inset 0 1px #e1e9d31a}
+.falling-word{transition:top .055s linear,border-color .12s,color .12s}
+.games-paused .falling-word{transition:none}
+.word-clear{position:absolute;z-index:2;font:clamp(12px,1.7vw,22px)/1 var(--mono);color:#c4efcf;padding:7px 6px;pointer-events:none;animation:word-release .5s ease-out both}
+.word-clear i{position:absolute;inset:-5px;border:1px solid #b6dfbf88;border-radius:4px;animation:word-ring .45s ease-out both}
+.typing-input{transition:background .12s,border-color .12s}
+.typing-input.invalid{animation:input-error .18s ease-out}
+.patch-grid button{transition:background .1s,color .1s,box-shadow .1s}
+.echo-grid .player{animation:echo-step .16s ease-out}
+.result-ticket h2,.result-ticket .xp-earned{animation:metric-arrive .35s ease-out both}
+.result-ticket .xp-earned{animation-delay:.12s}
+.result-ticket .medal{animation:medal-arrive .4s cubic-bezier(.2,.8,.25,1) both}
+.game-page .button:active{transform:translateY(1px)}
+.games-paused *,.games-paused *:before,.games-paused *:after{animation-play-state:paused!important}
+@keyframes signal-wave{from{transform:scale(.55);opacity:.35}to{transform:scale(1.6);opacity:0}}
+@keyframes input-error{0%,100%{translate:0}30%{translate:-3px}65%{translate:3px}}
+@keyframes metric-arrive{from{opacity:.4;translate:0 5px}to{opacity:1;translate:0}}
+@keyframes target-arrive{from{scale:.85;opacity:.65}to{scale:1;opacity:1}}
+@keyframes question-arrive{from{opacity:.6;translate:0 4px}to{opacity:1;translate:0}}
+@keyframes answer-rise{from{opacity:1;translate:0 0}to{opacity:0;translate:0 -25px}}
+@keyframes feedback-ring{from{scale:.6;opacity:.5}to{scale:1.8;opacity:0}}
+@keyframes word-release{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,-20px);opacity:0}}
+@keyframes word-ring{to{transform:scale(1.2,1.55);opacity:0}}
+@keyframes memory-confirm{0%{box-shadow:inset 0 0 0 1px #cbe2ae,0 0 18px #cbe2ae33}100%{box-shadow:inset 0 0 0 1px transparent,0 0 18px transparent}}
+@keyframes echo-step{from{box-shadow:0 0 0 3px #b4cba855}to{box-shadow:0 0 0 8px transparent}}
+@keyframes medal-arrive{from{opacity:0;transform:rotate(-16deg) scale(.92)}to{opacity:1;transform:rotate(-8deg) scale(1)}}
+.calm-games *,.calm-games *:before,.calm-games *:after{animation:none!important;transition:none!important}
+.calm-games .word-clear,.calm-games .answer-feedback,.calm-games .reaction-pad:after{display:none}
+@media(prefers-reduced-motion:reduce){
+.game-page *,.game-page *:before,.game-page *:after{animation:none!important;transition:none!important}
+.word-clear,.answer-feedback,.reaction-pad:after{display:none}
+}
+
+.patch-grid svg .cable-pulse{fill:none;stroke:#fff9dc;stroke-width:5;stroke-dasharray:24 100;stroke-dashoffset:24;animation:cable-transmit .125s linear both}
+@keyframes cable-transmit{to{stroke-dashoffset:-100}}
+.gravity-orb:after{content:"";position:absolute;left:50%;top:50%;width:2px;height:27px;background:linear-gradient(#e7c79455,transparent);transform-origin:top;transform:translate(-50%,2px);transition:transform .25s ease-out;pointer-events:none}
+.gravity-field[data-pull=down] .gravity-orb:after{transform:translate(-50%,-2px) rotate(180deg)}
+.calm-games .gravity-orb:after{display:none}
+@media(prefers-reduced-motion:reduce){.gravity-orb:after{display:none}}
+
+html body .game-page.calm-games .extra-field .aim-dot,html body .game-page.calm-games .memory-panel button{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){html body .game-page .extra-field .aim-dot,html body .game-page .memory-panel button{transition:none!important;animation:none!important}}
+
+html body .game-page.calm-games .game-body button{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){html body .game-page .game-body button{animation:none!important;transition:none!important}}

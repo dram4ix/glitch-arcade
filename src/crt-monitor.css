@@ -1,0 +1,65 @@
+/* Front-facing GA–80: the same warm shell and dark bezel as the hero computer. */
+.game-page{background:radial-gradient(ellipse at 50% 65%,#34303955,transparent 70%)}
+.game-page .game-heading{padding:20px 0 26px}
+.game-page .game-heading h1{font-size:clamp(37px,4vw,55px)}
+.crt-desk{position:relative;isolation:isolate;max-width:1070px;margin:0 auto;padding:0 13px 38px}
+.crt-desk:before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:-22px;height:250px;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,#bba68e20,transparent 67%)}
+.crt-monitor.game-console{position:relative;max-width:none;margin:0;padding:24px 29px 22px;border:1px solid #d5c4b1;border-radius:30px 30px 23px 23px;background:linear-gradient(105deg,#c4b5a2 0%,#e0d1bc 3%,#cebeac 10%,#d8c8b6 44%,#c5b4a2 96%,#a28e7b 100%);box-shadow:0 38px 60px -20px #000b,12px 10px 0 -4px #665a50,inset 0 3px 3px #fff9,inset 3px 0 4px #fff4,inset -4px -5px 6px #62504655}
+.crt-monitor:before{content:none}
+.crt-case-vents{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;opacity:.7}
+.crt-case-vents i{display:block;width:28px;height:2px;border-radius:2px;background:#8a7d70;box-shadow:0 1px #f4e6d3}
+.crt-fascia{position:relative;padding:16px 22px 8px;border:1px solid #363937;border-radius:22px 22px 16px 16px;background:linear-gradient(112deg,#4c4b44 0,#313330 13%,#252927 65%,#333632);box-shadow:inset 0 2px 2px #ffffff42,inset 4px 0 5px #ffffff12,inset -4px -5px 4px #0c0f0de6,0 2px 1px #f6e7d5,0 -2px 1px #806f5d}
+.crt-monitor .console-label{padding:2px 3px 13px;color:#bdbbab;letter-spacing:.16em;font-size:9px;line-height:1.4}
+.crt-tube{padding:11px;border-radius:31px;background:linear-gradient(145deg,#111b18,#44514b 40%,#17251e 65%,#090e0d);box-shadow:0 1px 1px #cfdbcb55,inset 0 5px 8px #040b08e6,inset 2px 0 3px #07110ccc,inset -2px -2px 3px #d0ddcd25}
+.crt-monitor .game-body{contain:paint;position:relative;isolation:isolate;min-height:425px;border:1px solid #78988a66;border-radius:23px;overflow:hidden;background:#0b1719;box-shadow:inset 0 0 40px #0009,0 0 18px #91b9a510}
+.crt-monitor .game-body:after{z-index:21;border-radius:inherit;background:none;box-shadow:inset 0 0 18px 6px #0006,inset 0 1px 3px #d8eee333,inset 0 -1px 3px #a2cfc52b}
+.crt-glass-layer{position:absolute;inset:0;z-index:20;pointer-events:none;transform:translateZ(0);contain:paint;border-radius:inherit;opacity:0;transition:opacity .3s;background:radial-gradient(ellipse at 30% -20%,#e7eee50d,transparent 60%),linear-gradient(117deg,transparent 8%,#fff4e10a 8.4%,#fff4e104 27%,transparent 27.4%),radial-gradient(ellipse at 25% 0%,#d8e7e512,transparent 45%),linear-gradient(170deg,#d3e9df08,transparent 45%,#b0d4c704);box-shadow:inset 0 2px 5px #f5fff325,inset 0 0 28px #060e1240}
+.glass-enabled .crt-glass-layer{opacity:1}
+.crt-glass-layer:before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(transparent 0 3px,#020b091c 3px 4px);opacity:.24}
+.crt-glass-layer:after{content:"";position:absolute;left:7%;right:13%;top:1px;height:13px;border-radius:50%;background:linear-gradient(90deg,transparent,#f7fff53b,transparent);filter:blur(3px)}
+.crt-monitor .console-base{align-items:center;min-height:64px;padding:12px 7px 6px;color:#c3bba9;letter-spacing:.09em}
+.crt-nameplate{display:flex;align-items:center;gap:14px}
+.crt-nameplate strong{font:600 16px Georgia,serif;letter-spacing:.02em;color:#e2d2b6;text-shadow:0 1px #000}
+.crt-nameplate>span{font:7px var(--mono);color:#9c9f90}
+.crt-hardware{display:flex;align-items:center;gap:26px}
+.crt-glass-switch{display:flex;align-items:center;gap:9px;border:0;background:none;padding:5px;color:#aaa99b;font:8px var(--mono);letter-spacing:.1em;cursor:pointer;min-height:38px}
+.crt-switch-cap{position:relative;display:block;width:28px;height:28px;border-radius:50%;border:1px solid #161c17;background:radial-gradient(circle at 35% 30%,#62645a,#353b34 65%,#131b16);box-shadow:0 2px 4px #000b,inset 0 1px 1px #c5cab54d;transition:transform .25s}
+.crt-switch-cap:before{content:"";position:absolute;left:12px;top:4px;width:2px;height:8px;background:#dac9a8;border-radius:1px;transform-origin:1px 10px;transform:rotate(-50deg);transition:transform .25s}
+.crt-glass-switch[aria-pressed=true] .crt-switch-cap:before{transform:rotate(45deg)}
+.crt-glass-switch[aria-pressed=true]{color:#e1d0b2}.crt-glass-switch:hover .crt-switch-cap{transform:scale(1.06)}
+.crt-glass-switch:focus-visible{outline:2px solid #edcca0;outline-offset:3px;border-radius:5px}
+.crt-power{display:flex;align-items:center;gap:8px;font:7px var(--mono);color:#aaa99c}
+.crt-power i{display:block;width:6px;height:6px;border-radius:2px;background:#c8d4a6;box-shadow:0 0 7px #c0dd8f66,inset 0 1px #f6fbe3}
+.crt-plinth{position:relative;height:28px;width:79%;margin:0 auto;border-radius:0 0 7px 7px;background:linear-gradient(#988776,#cebaa3 38%,#ac9782 90%,#54483e);box-shadow:0 18px 20px -8px #000b;display:flex;align-items:center;justify-content:space-between;padding:0 7%;gap:10px}
+.crt-plinth span{width:35%;height:5px;background:repeating-linear-gradient(90deg,#62564d 0 2px,transparent 2px 5px);opacity:.65}.crt-plinth i{width:28px;height:2px;background:#ebd7b8;box-shadow:0 1px #6b5a4a}
+.crt-monitor .result-ticket{margin:0 auto;padding:35px 26px;max-width:none;min-height:425px;border:0;box-shadow:none;background:radial-gradient(ellipse at top,#203a37,#0d1a20);color:#e6dfce}
+.crt-monitor .result-ticket .medal.gold{color:#ddc28c}.crt-monitor .result-ticket .medal.silver{color:#c2d3d6}.crt-monitor .result-ticket .medal.bronze{color:#dcae92}
+.crt-monitor .result-actions .outline{color:#e3d8c2;border-color:#bfb39a66}
+@media(max-width:700px){
+ .game-page .game-heading{padding:18px 0 23px}.game-page .game-heading h1{font-size:38px}
+ .crt-desk{padding:0 4px 25px}.crt-monitor.game-console{padding:15px 9px 11px;border-radius:20px 20px 15px 15px;box-shadow:0 24px 36px -12px #000c,4px 5px 0 -2px #665a50,inset 0 2px 3px #fff8,inset -2px -3px 4px #62504655}
+ .crt-case-vents{top:6px;gap:4px}.crt-case-vents i{width:17px;height:1px}
+ .crt-fascia{padding:10px 6px 3px;border-radius:14px 14px 10px 10px}.crt-monitor .console-label{font-size:6px;padding:0 5px 9px}
+ .crt-tube{padding:5px;border-radius:18px}.crt-monitor .game-body{min-height:370px;border-radius:13px}
+ .crt-monitor .console-base{min-height:53px;padding:7px 6px 3px}.crt-nameplate strong{font-size:13px}.crt-nameplate>span{display:none}.crt-hardware{gap:13px}.crt-switch-cap{width:25px;height:25px}.crt-switch-cap:before{left:11px;top:3px}.crt-glass-switch{font-size:7px;gap:7px;padding:3px}.crt-power{font-size:6px;gap:6px}.crt-power i{width:5px;height:5px}
+ .crt-plinth{height:20px;width:80%}.crt-monitor .result-ticket{padding:28px 14px;min-height:370px}
+ .crt-monitor .game-instructions{padding-inline:17px}.crt-monitor .game-instructions p{font-size:12px}
+ .crt-monitor .bounce-game .game-instructions{padding:18px 12px}.crt-monitor .bounce-game .game-instructions span{font-size:9px}
+ .crt-monitor .bounce-touch{padding:10px;gap:8px}.crt-monitor .bounce-touch button{width:45px}.crt-monitor .bounce-touch span{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){.crt-glass-layer,.crt-switch-cap,.crt-switch-cap:before{transition:none}}
+
+/* Keep the physical frame visible without oversizing the reaction control. */
+.crt-monitor .reaction-game .reaction-pad{min-height:clamp(205px,29svh,285px);padding:22px;border-radius:12px;box-shadow:inset 0 0 40px #0003;border-color:#c8ccb52b}
+.crt-monitor .reaction-game .reaction-pad>strong{font-size:clamp(38px,4.7vw,62px)}
+.crt-monitor .reaction-game .game-instructions{padding:16px 22px;margin-bottom:8px}
+.crt-monitor .reaction-game .game-hud{margin-bottom:12px;padding:10px 14px}
+.crt-monitor .reaction-game .reaction-samples{margin-top:12px}
+.crt-monitor .reaction-game .reaction-samples li{padding:10px 14px;gap:6px}
+@media(max-width:700px){.crt-monitor .reaction-game .reaction-pad{min-height:235px;padding:20px 12px}.crt-monitor .reaction-game .reaction-pad>strong{font-size:36px}.crt-monitor .reaction-game .reaction-samples li{padding:10px 5px}.crt-monitor .reaction-game .game-instructions{padding:17px 14px}}
+
+/* Isolate the changing game surface from the static bezel and glass. */
+.crt-monitor .game-body>canvas,.crt-monitor .game-body canvas{transform:translateZ(0)}
+.crt-monitor .game-body:after{transform:translateZ(0);pointer-events:none}
+
+.game-body .game-hud{background:linear-gradient(90deg,#112427,#1f302e);border-bottom-color:#cdbd9744}@media(prefers-reduced-motion:no-preference){.game-page:not(.calm-games) .game-body button:not(:disabled):not(.reaction-pad){transition:background-color .12s,box-shadow .12s}}.game-body button:focus-visible{outline:2px solid #e8cda3;outline-offset:3px}.game-body .reaction-pad.phase-go{box-shadow:inset 0 0 45px #d8e6ad33}.game-body .memory-panel button.lit{box-shadow:0 0 20px #e9daa222,inset 0 0 16px #fff3}.extra-field{animation:field-enter .25s ease-out}@keyframes field-enter{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}

@@ -1,0 +1,14 @@
+node_modules/
+.pnpm-store/
+.tmp/
+dist/
+*.tsbuildinfo
+.DS_Store
+
+.vite-cache/
+__pycache__/
+
+.env
+.env.*
+!.env.example
+build/

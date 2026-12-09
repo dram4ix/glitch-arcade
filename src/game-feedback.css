@@ -1,0 +1,259 @@
+/* Motion follows input and state. The playable surface never waits for an effect. */
+.game-page, .studio-voxel {
+  --feedback-out: cubic-bezier(.2,.72,.27,1);
+  --feedback-spring: cubic-bezier(.18,.82,.31,1.24);
+}
+.game-page .game-mark {
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px #fff2, inset 0 -5px 12px #0004, 0 2px 0 #0004;
+}
+.game-mark svg { animation: keycap-in .32s var(--feedback-spring) both; }
+.game-status i { position: relative; }
+.game-status[data-state="playing"] i::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 1px solid var(--game-accent);
+  border-radius: 50%;
+  animation: signal-online .52s var(--feedback-out) both;
+}
+.game-page .crt-monitor .pause-overlay { animation: pause-shade .16s ease-out both; }
+.games-paused .game-body .game-pause, .games-paused .game-body .game-pause-card { animation-play-state: running !important; }
+.game-pause-card { animation: panel-in .26s var(--feedback-out) both; }
+.game-page .crt-monitor .game-result { position: relative; isolation: isolate; overflow: hidden; }
+.game-result::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: 8%;
+  right: 8%;
+  top: 5%;
+  height: 33%;
+  background: radial-gradient(ellipse at 50% 0%, var(--stage-line), transparent 67%);
+  animation: panel-light .65s ease-out both;
+}
+.game-page .game-result .earned-medal { animation: keycap-in .35s var(--feedback-spring) both; }
+.game-result-metrics > div { animation: panel-in .28s var(--feedback-out) both; }
+.game-result-metrics > div:nth-child(2) { animation-delay: 50ms; }
+.game-result-metrics > div:nth-child(3) { animation-delay: 100ms; }
+.game-result-metrics > div:nth-child(4) { animation-delay: 150ms; }
+.game-page .crt-glass-switch:active .crt-switch-cap { scale: .92; }
+
+.reaction-dial::after {
+  content: '';
+  position: absolute;
+  inset: 5px 12px 2px;
+  border: 1px dashed currentColor;
+  border-radius: 56px 56px 1px 1px;
+  opacity: .26;
+}
+.game-page .reaction-game .reaction-pad.phase-go::after {
+  inset: 10% 22%;
+  border: 2px solid #255236;
+  box-shadow: inset 0 0 0 11px #fff4;
+  animation: reaction-echo .52s var(--feedback-out) both;
+}
+.reaction-samples .sample-recorded { position: relative; overflow: hidden; }
+.reaction-samples .sample-recorded::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--game-accent);
+  transform-origin: left;
+  animation: meter-fill .26s var(--feedback-out) both;
+}
+
+.typing-field::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 89% 0 0;
+  border-top: 1px dashed #ffb59b90;
+  background: repeating-linear-gradient(122deg, #f7a18113 0 3px, transparent 3px 9px);
+}
+.typing-field .typing-deadline { z-index: 2; }
+.typing-field[data-danger="true"]::after { background-color: #dc695847; }
+.typing-field .falling-word { animation: glyph-in .17s var(--feedback-out) both; }
+.typing-field .falling-word.target::after {
+  content: '';
+  position: absolute;
+  inset: auto 5px 3px;
+  border-bottom: 1px solid #a5f4cf;
+  transform-origin: left;
+  animation: meter-fill .18s var(--feedback-out) both;
+}
+.typing-field .word-clear::after {
+  content: '';
+  position: absolute;
+  width: 3px; height: 3px; left: 50%; top: 60%;
+  background: #d7ffeb;
+  box-shadow: -14px -7px #9af0c6, 14px -11px #a7d0ee, 8px 12px #c7ffdd, -9px 10px #9fe7b4;
+  animation: glyph-sparks .3s var(--feedback-out) both;
+}
+
+.memory-panel button { position: relative; }
+.memory-panel button::after {
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #fff0b2;
+  border-radius: inherit;
+}
+.memory-panel button.lit::after { animation: tile-light .48s var(--feedback-out) both; }
+.memory-game .memory-status {
+  margin-inline: auto;
+  width: fit-content;
+  padding: 4px 10px;
+  border: 1px solid var(--stage-line);
+  border-radius: 5px;
+  background: #211d18;
+}
+.memory-input .memory-status { color: #ffe39f; border-color: #fad57a80; }
+.memory-success .memory-status { color: #c0f0b4; border-color: #acf2a47f; }
+.memory-success .memory-panel button::after { animation: tile-light .54s var(--feedback-out) both; }
+.memory-success .memory-panel button:nth-child(3n+2)::after { animation-delay: 35ms; }
+.memory-success .memory-panel button:nth-child(3n)::after { animation-delay: 70ms; }
+
+.bounce-intro .bounce-orbit::before { animation: demo-return 1.5s ease-in-out 2 both; }
+.bounce-intro .bounce-orbit span { transform-origin: center; animation: demo-paddle 1.5s ease-out 2 both; }
+.bounce-game .multiball-label { color: #ffe1aa; animation: keycap-in .4s var(--feedback-spring) both; }
+
+.game-page [data-impact="true"] .dodge-canvas { border-color: #ff9b8ac9; }
+.game-page [data-shield="true"] .dodge-canvas { border-color: #9aeed0aa; }
+.dodge-pad button:hover { border-color: var(--game-accent); }
+.dodge-pad button:active { scale: .94; }
+.game-page .runner-jump { min-width: 145px; }
+.game-page .runner-jump:active { background: #ffd4b7; box-shadow: inset 0 2px 3px #743d5355; }
+
+.game-page[data-game="target"] .extra-field .aim-dot {
+  --target-well: #723e45;
+  background: radial-gradient(circle, #351d29 0 18%, #ffd9c6 19% 24%, var(--target-well) 25% 51%, #ffad91 52%);
+  color: #fff4e9;
+  font-size: 0;
+}
+.game-page[data-game="target"] .aim-dot::before { inset: 5px; border-color: #ffebd3a8; }
+.game-page[data-game="target"] .aim-dot::after { inset: -5px; border-color: #ffb5985e; }
+.game-page .target-feedback {
+  margin: 0;
+  translate: 11px -13px;
+  animation-name: target-hit;
+}
+.target-feedback i { border-style: dashed; }
+.game-page .extra-field .answer-feedback:not(.target-feedback) {
+  inset: 8% 12px auto auto;
+  padding: 4px 8px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+.answer-feedback:not(.target-feedback) i { display: none; }
+.game-page[data-game="arithmetic"] .challenge-question { color: #ffeacb; }
+.game-hud[data-time-low="true"] .game-timer { color: #ffc5aa; }
+.game-hud[data-time-low="true"] .game-timer progress::-webkit-progress-value { background: #ffa98e; }
+.game-hud[data-time-low="true"] .game-timer progress::-moz-progress-bar { background: #ffa98e; }
+.math-operator { color: var(--game-accent); }
+.ink-sample {
+  display: grid;
+  gap: 12px;
+  text-align: center;
+  align-items: center;
+  justify-items: center;
+}
+.ink-sample::after {
+  content: '';
+  width: min(95%,175px);
+  height: 3px;
+  background: currentColor;
+  border-radius: 4px;
+  transform-origin: center;
+  animation: meter-fill .28s var(--feedback-out) both;
+}
+
+.gravity-field .gravity-direction {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--stage-line);
+  border-radius: 50%;
+  background: #141631cc;
+  transition: rotate .24s var(--feedback-out);
+}
+.gravity-field[data-pull="up"] .gravity-direction { rotate: 180deg; }
+.gravity-field .gravity-gate {
+  background-image: repeating-linear-gradient(155deg, #fff1 0 4px, transparent 4px 9px), linear-gradient(90deg,#44497c,#7885c5);
+  box-shadow: inset -2px 0 #dce3ff59;
+}
+.gravity-field[data-struck="true"] { border-color: #ffae9eaa; }
+.gravity-field[data-struck="true"] .gravity-orb { color: #ffbea3; }
+.gravity-field[data-pull="up"] .gravity-light { background: linear-gradient(0deg, #a78bf951,transparent 39%); }
+
+.patch-grid button .wire-turn { transform-origin: 50px 50px; animation: wire-seat .16s var(--feedback-out) both; }
+.patch-grid .signal-head { outline: 1px solid #edfff4; outline-offset: -2px; }
+.patch-grid .signal-head circle { fill: #edfff4; }
+.patch-grid .patch-port[data-port="in"] { color: #c2ffeb; }
+.patch-grid .patch-port[data-port="out"] { color: #ffdfa5; }
+.patch-board[data-send="open"] { animation: board-reject .22s ease-out; }
+.patch-board[data-send="sent"] + .creative-status { color: #abefc2; }
+
+.echo-grid button { transition: background-color .19s var(--feedback-out), border-color .16s; }
+.echo-grid .wall { background-image: repeating-linear-gradient(135deg, #d4d9ed17 0 2px, transparent 2px 6px); }
+.echo-grid button { position: relative; }
+.echo-grid button[data-hit="true"] { border-color: #ff9b8a; animation: wall-impact .38s ease-out; }
+.echo-grid button.exit::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 4px;
+  border: 1px dashed #9cdaff88;
+  border-radius: 3px;
+}
+.echo-grid .sonar-ring { transition: width .10s linear, opacity .10s linear; }
+.echo-grid .player { color: #081c33; box-shadow: inset 0 0 0 2px #e0f4ff; }
+
+.coil-callout:not(.coil-finish) strong { animation: countdown-stamp .72s var(--feedback-out) both; }
+.coil-finish { animation: panel-in .24s var(--feedback-out) both; }
+.coil-mode-list button[aria-pressed="true"] { box-shadow: inset 3px 0 var(--mode-accent), inset 0 1px #fff1; }
+.coil-score strong[data-scored="true"] { animation: keycap-in .25s var(--feedback-spring) both; transform-origin: left center; }
+
+.studio-card { animation: panel-in .29s var(--feedback-out) both; }
+.studio-toolstrip { animation: workbench-in .31s var(--feedback-out) both; }
+.studio-voxel .studio-notice { animation: studio-toast 1.68s ease both; }
+.studio-belt [aria-pressed="true"] i, .studio-swatches [aria-pressed="true"] i {
+  animation: keycap-in .21s var(--feedback-spring) both;
+}
+.studio-reticle[data-edited="true"] { animation: edit-ring .26s var(--feedback-out) both; }
+.studio-voxel :is(.studio-icon,.studio-primary,.studio-minitools button):active { translate: 0 1px; }
+
+@keyframes keycap-in { from { opacity: .55; scale: .87; } }
+@keyframes signal-online { from { opacity: .8; scale: .6; } to { opacity: 0; scale: 2.7; } }
+@keyframes pause-shade { from { opacity: 0; } }
+@keyframes panel-in { from { opacity: 0; translate: 0 7px; } }
+@keyframes panel-light { from { opacity: 0; scale: .88 1; } }
+@keyframes reaction-echo { from { scale: .66; opacity: .44; } to { scale: 1.34; opacity: 0; } }
+@keyframes meter-fill { from { scale: 0 1; } }
+@keyframes glyph-in { from { opacity: 0; scale: .94; } }
+@keyframes glyph-sparks { from { opacity: .8; scale: .5; } to { opacity: 0; scale: 2.3; } }
+@keyframes tile-light { from { opacity: .92; scale: .95; } to { opacity: 0; } }
+@keyframes demo-return { 0%,100% { translate: 0 -12px; } 66% { translate: 0 21px; } }
+@keyframes demo-paddle { 65% { scale: 1; } 70% { scale: 1.12 .8; } }
+@keyframes target-hit { from { opacity: .95; } to { opacity: 0; translate: 16px -33px; } }
+@keyframes wire-seat { from { rotate: -90deg; } }
+@keyframes board-reject { 30% { translate: -3px 0; } 65% { translate: 3px 0; } }
+@keyframes countdown-stamp { 0% { opacity: .45; scale: .8; } 22%,70% { opacity: 1; scale: 1; } 100% { opacity: .74; } }
+@keyframes workbench-in { from { opacity: .5; translate: 0 9px; } }
+@keyframes studio-toast { 0% { opacity: 0; translate: 0 6px; } 10%,83% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes wall-impact { 20% { box-shadow: inset 0 0 0 5px #ffd0aa82; } }
+@keyframes edit-ring { from { scale: .72; opacity: .65; } }
+
+.studio-voxel[data-calm="true"] *, .studio-voxel[data-calm="true"] *::before, .studio-voxel[data-calm="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-voxel *, .studio-voxel *::before, .studio-voxel *::after { animation: none !important; transition: none !important; }
+}
