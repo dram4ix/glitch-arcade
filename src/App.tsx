@@ -41,7 +41,7 @@ function Home({profile,replay}:{profile:SavedProfile;replay:number}){
  },[reduced])
 
  return <main className={'home '+(done?'hero-ready':'booting')}>
-  <section className="hero"><Suspense fallback={<div className="scene-placeholder" role="status" aria-label="Loading scene"><i/></div>}><Computer intro={intro} skip={false} reduced={reduced} quality={profile.settings.quality} onReady={ready}/></Suspense>
+  <section className="hero">{reduced ? <div className="computer-stage computer-still"><img src={import.meta.env.BASE_URL + 'studio-still.jpg'} alt="Retro computer and film reader"/></div> : <Suspense fallback={<div className="scene-placeholder" role="status" aria-label="Loading scene"><i/></div>}><Computer intro={intro} skip={false} reduced={false} quality={profile.settings.quality} onReady={ready}/></Suspense>}
    <div className="hero-copy editorial-copy"><h1><span className="hero-line"><span>Time to</span></span><span className="hero-line play-line"><span><SignalWord/></span></span></h1></div><ScrollCue/>
 
   </section>

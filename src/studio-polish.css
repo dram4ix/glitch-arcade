@@ -170,3 +170,22 @@
 .home .editorial-copy h1 .play-line{font-size:1.35em;line-height:.79}
 }
 @media(max-width:360px){.home .editorial-copy h1{font-size:96px!important}}
+
+.home .hero .computer-still img {
+ position: absolute;
+ width: min(72%, 1160px);
+ max-height: 100%;
+ right: 0;
+ top: 50%;
+ transform: translateY(-50%);
+ object-fit: contain;
+ mask-image: radial-gradient(ellipse at 53% 46%, #000 40%, transparent 76%);
+}
+
+@media (max-width: 700px) {
+ .home .hero .computer-still img {
+  width: 100%;
+  top: 0;
+  transform: none;
+ }
+}
