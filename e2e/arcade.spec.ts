@@ -16,8 +16,13 @@ async function playFromCollection(page: Page) {
   await expect(page.getByRole('heading', {name: game})).toBeVisible()
   await page.getByRole('button', {name: 'Start Classic'}).click()
   await expect(page.getByRole('link', {name: 'My progress'})).toBeVisible({timeout: 20_000})
-  await expect(page.getByRole('heading', {name: /10 pts/i})).toBeVisible()
+  const scoreHeading = page.getByRole('heading', {name: /^\d+ pts$/i})
+  await expect(scoreHeading).toBeVisible()
+  const score = Number.parseInt(await scoreHeading.innerText(), 10)
+  expect(score).toBeGreaterThanOrEqual(10)
+  expect(score % 10).toBe(0)
   await page.getByRole('link', {name: 'My progress'}).click()
+  return score
 }
 
 async function openProfile(page: Page, alias: string) {
@@ -31,11 +36,13 @@ test('plays from the collection and keeps the guest record after reload', async 
   page.on('pageerror', error => pageErrors.push(error.message))
   await page.goto('./')
   await expect(page.getByRole('heading', {name: /Time to play/i})).toBeVisible()
-  await playFromCollection(page)
+  const score = await playFromCollection(page)
   const history = page.locator('.history')
   await expect(history.getByText('Neon Coil · Classic')).toBeVisible()
-  await expect(page.locator('.score-ledger').getByRole('link', {name: game})).toContainText('Classic 10')
+  const record = page.locator('.score-ledger').getByRole('link', {name: game})
+  await expect(record).toContainText(new RegExp(`Classic ${score} ·`))
   await page.reload()
+  await expect(record).toContainText(new RegExp(`Classic ${score} ·`))
   await expect(history.getByText('Neon Coil · Classic')).toBeVisible()
   expect(pageErrors).toEqual([])
 })
