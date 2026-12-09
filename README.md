@@ -2,6 +2,8 @@
 
 Браузерная аркада из 14 игр с 3D-каталогом, локальными рекордами и отдельной песочницей Blockworks. Для первой игры достаточно открыть каталог.
 
+[Открыть аркаду](https://dram4ix.github.io/glitch-arcade/) · [Проверки GitHub Actions](https://github.com/dram4ix/glitch-arcade/actions/workflows/release.yml)
+
 ## Запуск
 
 Нужны Node.js 24 и pnpm 11.25.0.
@@ -25,7 +27,7 @@ pnpm test:e2e
 Playwright сам поднимает собранный сайт на порту 5185. Для проверки публичной версии передайте её полный адрес с завершающим слешем:
 
 ```sh
-SMOKE_URL="https://<владелец>.github.io/<репозиторий>/" pnpm test:e2e
+SMOKE_URL="https://dram4ix.github.io/glitch-arcade/" pnpm test:e2e
 ```
 
 Чтобы открыть production-сборку вручную, выполните `pnpm preview` после `pnpm build` и перейдите на порт 5184. Для сравнения поведения используйте один и тот же протокол, адрес и порт.

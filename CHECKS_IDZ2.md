@@ -10,7 +10,7 @@
 - `pnpm build` — готовая сборка. Vite предупреждает о размере отдельного лениво загружаемого модуля Three.js (около 525 КБ без сжатия).
 - `pnpm test:e2e` — 6 из 6. Использована production-сборка в подпапке `/glitch-arcade/`, как у проектного сайта GitHub Pages.
 - `pnpm audit` — 0 известных уязвимостей после обновления Vitest. Детали в [отчёте аудита](SECURITY_REVIEW.md).
-- Публичные HTTPS, GitHub-репозиторий и запуск Actions ожидают публикации из аккаунта владельца. Локальные результаты не подтверждают публичный запуск.
+- Публичные результаты доступны в [GitHub Actions](https://github.com/dram4ix/glitch-arcade/actions/workflows/release.yml). Текущий коммит сайта можно сверить через [revision.json](https://dram4ix.github.io/glitch-arcade/revision.json).
 
 ## Сверх базового сценария
 
