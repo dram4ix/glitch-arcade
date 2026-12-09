@@ -6,6 +6,7 @@ import {Routes,Route,Link,NavLink,useLocation,useNavigate,useParams} from 'react
 import {ArrowRight,ArrowLeft,Volume2,VolumeX,Menu,X,Pause,Play,RotateCcw,ChevronLeft,ChevronRight} from 'lucide-react'
 import {GAMES} from './catalog'
 import {DemoAccess} from './DemoAccess'
+import {LocalProfileAccess} from './LocalProfileAccess'
 import {AUTH_KEY, type DemoSession} from './core/demoAuth'
 import {accountStorage, closeLocalPlayer, openLocalPlayer, playerKey, readLocalPlayer} from './core/localAccounts'
 import {CRTMonitor} from './CRTMonitor'
@@ -124,7 +125,9 @@ function Profile({profile,session,commit,signIn,signOut}:{
  signIn:(email:string,nickname:string)=>void;signOut:()=>void
 }){
  return <main className="document-page paper"><div className="section-cap"><span>PLAYER ARCHIVE / PERSONAL COPY</span><span>VOL. 01</span></div><h1>Your name.<br/><em>Your high scores.</em></h1>
- <DemoAccess key={session?.email??'guest'} session={session} playerName={profile.playerName} signIn={signIn} signOut={signOut} saveName={nickname=>commit({...profile,playerName:nickname},true)}/>
+ {import.meta.env.PROD
+  ? <LocalProfileAccess key={session?.email??'guest'} session={session} signIn={signIn} signOut={signOut}/>
+  : <DemoAccess key={session?.email??'guest'} session={session} playerName={profile.playerName} signIn={signIn} signOut={signOut} saveName={nickname=>commit({...profile,playerName:nickname},true)}/>}
  <div className="profile-layout"><section className="player-card"><h2>Progress</h2><XP profile={profile}/><div className="profile-numbers"><span>{profile.totalXp}<small>TOTAL XP</small></span><span>{profile.completedSessions}<small>COMPLETED SESSIONS</small></span></div></section><section className="score-ledger"><h2>Personal records</h2>{GAMES.map(g=><Link to={'/game/'+g.id} key={g.id}><span>{g.number} <b>{g.title}</b></span><strong>{g.id==='neon-coil'?MODE_IDS.map(mode=>MODES[mode].label+' '+fmt(profile.bestScores['neon-coil:'+mode])).join(' · '):g.id==='shift-maze'?['easy','normal','hard'].map(d=>d[0].toUpperCase()+': '+fmt(profile.bestScores['shift-maze:'+d],'s')).join(' / '):fmt(profile.bestScores[g.id],g.unit)}</strong></Link>)}</section></div><section className="history"><h2>Recent sessions</h2>{!profile.recentSessions.length?<p>Your session history will appear here. <Link to="/#arcade">Time to play →</Link></p>:profile.recentSessions.slice(0,10).map(s=><div key={s.id}><span>{new Date(s.endedAt).toLocaleDateString('en-US')}</span><b>{(GAMES.find(g=>g.id===s.gameId)?.title??'Archived maze session')}{s.gameId==='neon-coil'&&isMode(s.mode)?' · '+MODES[s.mode].label:''}</b><span>{s.medal.toUpperCase()}</span><span>+{s.xpEarned} XP</span></div>)}</section></main>
 }
 const visibleAwards=ACHIEVEMENTS.filter(a=>!['maze-runner','speedrunner'].includes(a.id))

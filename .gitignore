@@ -12,3 +12,9 @@ __pycache__/
 .env.*
 !.env.example
 build/
+
+# Local IDZ1 visual archive and test reports
+/screenshots/
+/references/
+/playwright-report/
+/test-results/
