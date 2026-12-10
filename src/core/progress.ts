@@ -1,4 +1,4 @@
-import {isMode, type Mode} from '../games/coilRules'
+import {dailyCoilRecordKey, isCoilDay, isMode, type Mode} from '../games/coilRules'
 import type { GameId, GameResult } from './types'
 
 export type Medal='bronze'|'silver'|'gold'
@@ -69,7 +69,7 @@ export function migrateProfile(input:unknown):SavedProfile {
   p.playerName=typeof raw.playerName==='string'&&raw.playerName.trim()?raw.playerName.trim().slice(0,24):p.playerName
   p.totalXp=raw.totalXp;p.completedSessions=raw.completedSessions
   if(object(raw.bestScores)){
-    for(const [k,v] of Object.entries(raw.bestScores))if((GAME_IDS.includes(k as GameId)||/^shift-maze:(easy|normal|hard)$/.test(k)||k.startsWith('neon-coil:')&&isMode(k.slice(10)))&&finite(v))p.bestScores[k]=v
+    for(const [k,v] of Object.entries(raw.bestScores))if((GAME_IDS.includes(k as GameId)||/^shift-maze:(easy|normal|hard)$/.test(k)||k.startsWith('neon-coil:')&&(isMode(k.slice(10))&&k!=='neon-coil:daily'||k.startsWith('neon-coil:daily:')&&isCoilDay(k.slice(16))))&&finite(v))p.bestScores[k]=v
     const aliases={reactionMs:'reaction',typeOrDieScore:'type-or-die',memoryRounds:'memory',oneButtonDistance:'one-button-hero',dodgeScore:'dodge'}
     for(const [old,key] of Object.entries(aliases)){const v=raw.bestScores[old];if(finite(v)&&p.bestScores[key]===undefined)p.bestScores[key]=v}
     const maze=raw.bestScores.mazeBestSeconds
@@ -103,14 +103,17 @@ export function startSession(profile:SavedProfile,gameId:GameId):SavedProfile {
 export function localDay(timestamp:string):string{const d=new Date(timestamp);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 const metric=(r:GameResult,name:string)=>{const v=r.metrics[name];return finite(v)?v:0}
 export function recordKey(r:GameResult):string{
- if(r.gameId==='neon-coil')return 'neon-coil:'+(isMode(r.metrics.mode)?r.metrics.mode:'classic')
+ if(r.gameId==='neon-coil'){
+  if(r.metrics.mode==='daily'&&isCoilDay(r.metrics.day))return dailyCoilRecordKey(r.metrics.day)
+  return 'neon-coil:'+(isMode(r.metrics.mode)?r.metrics.mode:'classic')
+ }
  return r.gameId==='shift-maze'?`shift-maze:${['easy','normal','hard'].includes(String(r.metrics.difficulty))?r.metrics.difficulty:'normal'}`:r.gameId}
 export function isQualified(r:GameResult):boolean{
   if(!r.completed)return false
   if(r.gameId==='reaction')return metric(r,'attempts')===5&&metric(r,'score')>0
   if(r.gameId==='shift-maze')return metric(r,'won')===1&&metric(r,'score')>0
   if(r.gameId==='blockworks')return metric(r,'score')===3
-  if(r.gameId==='neon-coil')return isMode(r.metrics.mode)&&metric(r,'pickups')>=1&&metric(r,'score')>=10
+  if(r.gameId==='neon-coil')return isMode(r.metrics.mode)&&(r.metrics.mode!=='daily'||isCoilDay(r.metrics.day))&&metric(r,'pickups')>=1&&metric(r,'score')>=10
   if(r.gameId==='memory')return metric(r,'rounds')>=2
   return r.duration>=10
 }

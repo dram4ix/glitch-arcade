@@ -1,19 +1,19 @@
 import {useEffect,useRef,useState,type CSSProperties,type PointerEvent} from 'react'
-import {ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Box,CircuitBoard,Infinity,Pause,Play,Timer} from 'lucide-react'
+import {ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Box,CalendarDays,CircuitBoard,Infinity,Pause,Play,Timer} from 'lucide-react'
 import type {GameProps} from '../core/types'
-import {advance,canTurn,COMBO_MS,endTitles,isMode,MODE_IDS,MODES,RUSH_MS,startCoil,stepMs,type Coil,type Direction,type EndReason,type Mode} from './coilRules'
+import {advance,canTurn,COMBO_MS,dailyCoilRandom,dailyCoilRecordKey,endTitles,isMode,MODE_IDS,MODES,RUSH_MS,startCoil,stepMs,utcCoilDay,type Coil,type Direction,type EndReason,type Mode} from './coilRules'
 import {CANVAS_HEIGHT,CANVAS_WIDTH,paintBoard,paintCoil,previewCoil,type PickupFlash} from './coilDisplay'
 import './neon-coil.css'
 
 const MODE_KEY='glitch-arcade:coil:mode'
-const modeIcons={classic:Box,loop:Infinity,circuit:CircuitBoard,rush:Timer}
+const modeIcons={classic:Box,loop:Infinity,circuit:CircuitBoard,rush:Timer,daily:CalendarDays}
 const initialCount=1800
 const keys:Record<string,Direction>={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'}
 const arrowIcons={up:ArrowUp,down:ArrowDown,left:ArrowLeft,right:ArrowRight}
 const number=(score:number)=>String(score).padStart(3,'0')
 type Run={
  game:Coil; last:number[]; inputs:Direction[]; time:number; countdown:number; carry:number
- flash:PickupFlash|null; finishAt:number; delivered:boolean
+ flash:PickupFlash|null; finishAt:number; delivered:boolean; day?:string; random?:()=>number
 }
 
 function rememberedMode():Mode{
@@ -40,15 +40,29 @@ export default function NeonCoil({onStart,onFinish,onPause,paused,reducedMotion,
  const [touchControls,setTouchControls]=useState(()=>matchMedia('(pointer: coarse)').matches)
  const rules=MODES[mode]
  const theme={'--coil-accent':rules.color,'--coil-rgb':rules.rgb} as CSSProperties
- const personalBest=records?.['neon-coil:'+mode]
+ const [day,setDay]=useState(utcCoilDay)
+ const personalBest=records?.[mode==='daily'?dailyCoilRecordKey(day):'neon-coil:'+mode]
+ useEffect(()=>{
+  if(mode!=='daily'||playing)return
+  const refresh=()=>{
+   const today=new Date()
+   setDay(utcCoilDay(today))
+   return Date.parse(utcCoilDay(today)+'T00:00:00Z')+86400000-today.getTime()
+  }
+  const timer=window.setTimeout(()=>setDay(utcCoilDay()),refresh())
+  return()=>window.clearTimeout(timer)
+ },[mode,playing,day])
  function select(next:Mode){
   setMode(next)
   try{sessionStorage.setItem(MODE_KEY,next)}catch{/* The current choice still applies. */}
  }
  function launch(){
   if(run.current)return
-  const game=startCoil(mode)
-  run.current={game,last:game.body,inputs:[],time:0,countdown:initialCount,carry:0,flash:null,finishAt:0,delivered:false}
+  const roundDay=mode==='daily'?utcCoilDay():undefined
+  const game=startCoil(mode,roundDay)
+  const random=roundDay?dailyCoilRandom(roundDay):undefined
+  if(roundDay)setDay(roundDay)
+  run.current={game,day:roundDay,random,last:game.body,inputs:[],time:0,countdown:initialCount,carry:0,flash:null,finishAt:0,delivered:false}
   setCountdown(2);setPlaying(true);onStart()
   hitArea.current?.scrollIntoView({block:'nearest',behavior:'instant'})
   hitArea.current?.focus({preventScroll:true})
@@ -81,8 +95,8 @@ export default function NeonCoil({onStart,onFinish,onPause,paused,reducedMotion,
   if(!back)return
   paintBoard(back,mode)
   if(!playing){
-   const preview={...startCoil(mode),body:previewCoil(mode)}
-   preview.food=preview.body[0]+3
+   const preview={...startCoil(mode,day),body:previewCoil(mode)}
+   if(mode!=='daily')preview.food=preview.body[0]+3
    paintCoil(ctx,background,preview,preview.body,1,0,null)
    return
   }
@@ -107,7 +121,7 @@ export default function NeonCoil({onStart,onFinish,onPause,paused,reducedMotion,
      state.carry-=stepMs(state.game)
      const before=state.game
      const stepTime=state.time-state.carry
-     state.game=advance(before,state.inputs.shift(),stepTime)
+     state.game=advance(before,state.inputs.shift(),stepTime,state.random)
      state.last=before.body
      if(state.game.score!==before.score){
       setScore(state.game.score);setLength(state.game.body.length)
@@ -132,7 +146,7 @@ export default function NeonCoil({onStart,onFinish,onPause,paused,reducedMotion,
     if(!state.delivered&&now>=state.finishAt){
      state.delivered=true
      callback.current.onFinish({gameId:'neon-coil',duration:state.time/1000,completed:true,
-      metrics:{score:state.game.score,mode,pickups:state.game.pickups,length:state.game.body.length,reason:state.game.end},
+      metrics:{score:state.game.score,mode,...(state.day?{day:state.day}:{}),pickups:state.game.pickups,length:state.game.body.length,reason:state.game.end},
       timestamp:new Date().toISOString()})
      return
     }
@@ -143,7 +157,7 @@ export default function NeonCoil({onStart,onFinish,onPause,paused,reducedMotion,
   }
   raf=requestAnimationFrame(tick)
   return()=>cancelAnimationFrame(raf)
- },[mode,playing,paused,reducedMotion,rules.color])
+ },[mode,playing,paused,reducedMotion,rules.color,day])
 
  function dragStart(event:PointerEvent<HTMLDivElement>){
   if(event.pointerType==='mouse'||!playing||paused)return
@@ -178,14 +192,15 @@ export default function NeonCoil({onStart,onFinish,onPause,paused,reducedMotion,
     <div className="coil-mode-list" aria-label="Game mode">
      {MODE_IDS.map(id=>{
       const Icon=modeIcons[id], config=MODES[id]
-      return <button type="button" key={id} onClick={()=>select(id)} aria-pressed={mode===id} style={{'--mode-accent':config.color} as CSSProperties}>
+      return <button type="button" key={id} data-mode={id} onClick={()=>select(id)} aria-pressed={mode===id} style={{'--mode-accent':config.color} as CSSProperties}>
        <Icon size={16} aria-hidden="true"/><strong>{config.label}</strong><small>{config.tag}</small>
       </button>
      })}
     </div>
     <p>{rules.detail}</p>
+    {mode==='daily'&&<time className="coil-day" dateTime={day}>SIGNAL {day} UTC</time>}
     <button type="button" className="coil-start" onClick={launch}><Play size={16} fill="currentColor"/>Start {rules.label}</button>
-    {personalBest!==undefined&&<span className="coil-best">Personal best {personalBest}</span>}
+    {personalBest!==undefined&&<span className="coil-best">{mode==='daily'?'Today’s best':'Personal best'} {personalBest}</span>}
    </div>:<div className="coil-stats">
     <div className="coil-score"><span>SCORE</span><strong key={score} data-scored={score>0}>{number(score)}</strong></div>
     <dl>

@@ -7,7 +7,7 @@ import {
 } from 'lucide-react'
 import type { GameId, GameResult } from './core/types'
 import { ACHIEVEMENTS, type SessionAward } from './core/progress'
-import { endTitles, isMode, MODES } from './games/coilRules'
+import { endTitles, isCoilDay, isMode, MODES } from './games/coilRules'
 
 const edition = {
   reaction: { color: '#ff9a8a', icon: Activity, controls: 'Tap or press Space' },
@@ -85,6 +85,7 @@ function resultDetails(result: GameResult): [string, string][] {
       break
     case 'neon-coil':
       if (isMode(m.mode)) details.push(['Mode', MODES[m.mode].label])
+      if (m.mode === 'daily' && isCoilDay(m.day)) details.push(['Signal date (UTC)', m.day])
       add('Diamonds', 'pickups')
       add('Coil length', 'length')
       break

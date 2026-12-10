@@ -5,6 +5,7 @@ export const MODES={
  loop:{label:'Loop',tag:'WRAPAROUND',detail:'Cross the edge and emerge on the opposite side.',color:'#7fe8e8',rgb:'127 232 232',initialMs:138,minMs:65},
  circuit:{label:'Circuit',tag:'RELAY BLOCKS',detail:'Thread tight gaps between fixed relays.',color:'#c8afff',rgb:'200 175 255',initialMs:155,minMs:73},
  rush:{label:'Rush',tag:'45 SECONDS',detail:'Race the clock. Fast pickups keep your combo alive.',color:'#ffc68a',rgb:'255 198 138',initialMs:114,minMs:70},
+ daily:{label:'Daily Signal',tag:'DAILY CHALLENGE',detail:'A new board at midnight UTC. Replay today’s signal to beat your best.',color:'#ff9fc4',rgb:'255 159 196',initialMs:154,minMs:68},
 } as const
 export type Mode=keyof typeof MODES
 export const MODE_IDS=Object.keys(MODES) as Mode[]
@@ -40,9 +41,31 @@ export type Coil={
  food:number|null; bonusUntil:number|null; combo:number; lastPickup:number|null; end:EndReason|null
 }
 
-export function startCoil(mode:Mode):Coil{
+export function utcCoilDay(date = new Date()): string {
+ return date.toISOString().slice(0,10)
+}
+
+export function isCoilDay(value: unknown): value is string {
+ if(typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value))return false
+ const date = new Date(value + 'T00:00:00Z')
+ return Number.isFinite(date.getTime()) && utcCoilDay(date) === value
+}
+
+export const dailyCoilRecordKey = (day: string) => 'neon-coil:daily:' + day
+
+export function dailyCoilRandom(day: string): () => number {
+ // The date seeds a fresh deterministic sequence for each round.
+ let seed = Math.imul(Number(day.replaceAll('-', '')), 0x9e3779b1)
+ return () => {
+  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+  return seed / 0x100000000
+ }
+}
+
+export function startCoil(mode:Mode, day = utcCoilDay()):Coil{
+ const firstDiamond = mode === 'daily' ? 10 + Math.floor(dailyCoilRandom(day)() * 10) : 12
  return {mode,body:[point(7,8),point(6,8),point(5,8),point(4,8)],direction:'right',
-  score:0,pickups:0,food:point(12,8),bonusUntil:null,combo:1,lastPickup:null,end:null}
+  score:0,pickups:0,food:point(firstDiamond,8),bonusUntil:null,combo:1,lastPickup:null,end:null}
 }
 
 export function canTurn(from:Direction,to:Direction){
@@ -57,6 +80,14 @@ export function stepMs(state:Pick<Coil,'mode'|'pickups'>){
 
 function foodCell(mode:Mode,body:number[],random:()=>number){
  const occupied=new Set(body),obstacles=relays(mode),open:number[]=[]
+ if(mode==='daily'){
+  const first=Math.floor(random()*COLS*ROWS)
+  for(let offset=0;offset<COLS*ROWS;offset++){
+   const cell=(first+offset)%(COLS*ROWS)
+   if(!occupied.has(cell))return cell
+  }
+  return null
+ }
  for(let i=0;i<COLS*ROWS;i++)if(!occupied.has(i)&&!obstacles.has(i))open.push(i)
  return open.length?open[Math.min(open.length-1,Math.floor(random()*open.length))]:null
 }

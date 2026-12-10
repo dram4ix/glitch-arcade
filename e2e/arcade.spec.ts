@@ -92,3 +92,18 @@ test('opens a game by a direct release URL and handles unknown routes', async ({
   await page.getByRole('link', {name: 'Back home'}).click()
   await expect(page.getByRole('heading', {name: /Time to play/i})).toBeVisible()
 })
+
+test('plays the daily challenge and restores its own best score', async ({page}) => {
+  await page.clock.setFixedTime(new Date('2026-12-10T12:00:00Z'))
+  await page.goto('./#/game/neon-coil')
+  await page.getByRole('button', {name: /Daily Signal daily challenge/i}).click()
+  const date = await page.locator('time[datetime]').getAttribute('datetime')
+  expect(date).toBe('2026-12-10')
+  await page.getByRole('button', {name: 'Start Daily Signal'}).click()
+  await expect(page.getByRole('link', {name: 'My progress'})).toBeVisible({timeout: 20_000})
+  await expect(page.getByText('Signal date (UTC)')).toBeVisible()
+  const score = Number.parseInt(await page.locator('.game-result h2').innerText(), 10)
+  expect(score).toBeGreaterThanOrEqual(10)
+  await page.reload()
+  await expect(page.getByText(`Today’s best ${score}`, {exact: true})).toBeVisible()
+})

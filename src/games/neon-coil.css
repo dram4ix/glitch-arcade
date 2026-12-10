@@ -51,6 +51,7 @@
  border:1px solid #a0b7aa32;border-radius:4px;text-align:left;padding:9px 7px;background:#0a172397;
  font:11px var(--mono);line-height:1.15;
 }
+.coil-mode-list button[data-mode="daily"]{border-color:rgb(255 159 196/.42)}
 .coil-mode-list svg{color:var(--mode-accent)}
 .coil-mode-list small{color:#a4b9b3;font-size:8px;letter-spacing:.015em}
 .coil-mode-list button[aria-pressed=true]{
@@ -66,6 +67,7 @@
 }
 .coil-start:hover{filter:brightness(1.1)}
 .coil-best{color:var(--coil-accent);font-size:9px}
+.coil-day{display:block;color:var(--coil-accent);font:10px var(--mono);letter-spacing:.08em}
 .coil-score{
  position:relative;display:grid;gap:7px;padding:12px 11px 13px;
  border:1px solid rgb(var(--coil-rgb)/.35);border-radius:5px;
@@ -97,6 +99,7 @@
  .coil-game{grid-template-columns:minmax(0,1fr);gap:9px}
  .coil-side{padding:3px 2px 0}
  .coil-mode-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .coil-mode-list button[data-mode="daily"]{grid-column:1/-1}
  .coil-menu p{min-height:auto}
  .coil-stats{grid-template-columns:minmax(92px,1fr) 1.4fr;align-items:center}
  .coil-score strong{font-size:36px}
